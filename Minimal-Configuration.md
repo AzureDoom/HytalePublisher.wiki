@@ -3,7 +3,7 @@
 For a simple setup, apply the plugin, define your Hytale version, and enable the platforms you want to publish to.
 ```groovy
 plugins {
-    id "com.azuredoom.hytalepublisher" version "1.1.6"
+    id "com.azuredoom.hytalepublisher" version "1.+"
 }
 
 version = "1.0.0"
