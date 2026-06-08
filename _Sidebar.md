@@ -1,5 +1,6 @@
 # HytalePublisher Wiki
 
+- [[Home]]
 - [Installation](Installation)
 - [Credentials](Credentials)
 - [Configuration](Configuration)
