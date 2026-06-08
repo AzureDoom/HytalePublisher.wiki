@@ -1,6 +1,10 @@
 # HytalePublisher
 
-GitHub Wiki home for HytalePublisher, a Gradle plugin for publishing Hytale mods to Modtale, CurseForge, Modifold, and Thunderstore.
+[![Gradle Plugin](https://img.shields.io/badge/Gradle-Plugin-blue)](https://plugins.gradle.org/plugin/com.azuredoom.hytale-tools)
+[![Java](https://img.shields.io/badge/Java-25-orange)]()
+[![Hytale](https://img.shields.io/badge/Hytale-Release/Pre-green)]()
+
+A Gradle plugin for publishing Hytale mods to Modtale, CurseForge, Modifold, and Thunderstore.
 
 ## Start here
 
