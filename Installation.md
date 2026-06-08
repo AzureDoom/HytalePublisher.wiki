@@ -22,7 +22,7 @@ Add the plugin to your `build.gradle` file:
 
 ```groovy
 plugins {
-    id 'com.azuredoom.hytalepublisher' version '1.1.6'
+    id 'com.azuredoom.hytalepublisher' version '1.+'
 }
 ```
 
