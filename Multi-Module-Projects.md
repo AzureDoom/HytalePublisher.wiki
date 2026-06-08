@@ -34,7 +34,7 @@ subprojects {
 ```gradle
 plugins {
     id "java"
-    id "com.azuredoom.hytalepublisher" version "1.1.6"
+    id "com.azuredoom.hytalepublisher" version "1.+"
 }
 
 hytalePublisher {
