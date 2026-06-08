@@ -4,7 +4,7 @@
 
 - Uses `gameVersion` (defaults to `project.hytale_version`)
 - Ensure your `hytale_version` matches a valid Modtale-supported version
-- Accepts dynamic selectors like `2026.+` — see [Game Version](#game-version) for details
+- Accepts dynamic selectors like `0.+` — see [Game Version](#game-version) for details
 - Use `modtale.patchline` (`"release"` or `"pre-release"`) to scope dynamic resolution to a specific Hytale Maven repo
 
 ### CurseForge
