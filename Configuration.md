@@ -4,121 +4,236 @@ Add a `hytalePublisher` block to your `build.gradle` file.
 
 ```groovy
 hytalePublisher {
-    // Optional global release metadata
-    version       = project.version
+  // Optional global release metadata
+  version       = project.version
 
-    releaseType   = "release"       // "release" | "beta" | "alpha"
+  releaseType   = "release"       // "release" | "beta" | "alpha"
 
-    // Defaults to project.hytale_version if present.
-    // Accepts dynamic selectors like "2026.+" — see Game Version below.
-    // gameVersion = project.hytale_version
+  // Defaults to project.hytale_version if present.
+  // Accepts dynamic selectors like "0.+" — see Game Version below.
+  // gameVersion = project.hytale_version
 
   changelogFile = "changelog.md"  // Relative to the root project directory
   // Created automatically if missing
   // Existing files are matched case-insensitively, e.g. CHANGELOG.md
 
-    modtale {
-        enabled   = true
-        projectId = "your-modtale-project-id"
+  modtale {
+    enabled   = true
+    projectId = "your-modtale-project-id"
 
-        // Hytale patchline used to resolve dynamic gameVersion selectors.
-        // Has no effect when gameVersion is set to a concrete version.
-        // patchline = "release"   // or "pre-release"
+    // Hytale patchline used to resolve dynamic gameVersion selectors.
+    // Has no effect when gameVersion is set to a concrete version.
+    // patchline = "release"   // or "pre-release"
 
-        // Optional credential key overrides
-        // apiKeyProp = "modTaleKey"
-        // apiKeyEnv  = "MODTALE_KEY"
+    // Optional credential key overrides
+    // apiKeyProp = "modTaleKey"
+    // apiKeyEnv  = "MODTALE_KEY"
 
-        // Dependencies: required(modId, minVersion) / optional(modId, minVersion)
-        required "5e9bbea3-0d7f-4365-93df-5e7acfadf0e7", "1.0.4"
-        optional "2ebf130e-2189-4e90-9323-803a374d05ce", "1.5.2"
-    }
+    // When true, re-uploading the same versionNumber for overlapping gameVersions
+    // replaces the existing version on those targets instead of failing.
+    // Non-overlapping targets on the old entry are not affected.
+    // replaceExisting = false
 
-    curseforge {
-        enabled   = true
-        projectId = "123456" // Your CurseForge numeric project ID
+    // Dependencies: required(modId, minVersion) / optional(modId, minVersion)
+    required "5e9bbea3-0d7f-4365-93df-5e7acfadf0e7", "1.0.4"
+    optional "2ebf130e-2189-4e90-9323-803a374d05ce", "1.5.2"
+  }
 
-        // Optional game version ID override, only for advanced users
-        // gameVersionIds = [14284]
+  curseforge {
+    enabled   = true
+    projectId = "123456" // Your CurseForge numeric project ID
 
-        // Dependencies: required / optional / embeddedLibrary / incompatible / tool
-        required "levelingcore"
-        optional "dynamictooltipslib"
-        embeddedLibrary "bundled-helper"
-        incompatible "broken-addon"
-        tool "dev-tooling-helper"
-    }
+    // Optional game version ID override, only for advanced users
+    // gameVersionIds = [14284]
 
-    modifold {
-        enabled   = true
-        projectId = "your-modifold-project-slug"
+    // Dependencies: required / optional / embeddedLibrary / incompatible / tool
+    required "levelingcore"
+    optional "dynamictooltipslib"
+    embeddedLibrary "bundled-helper"
+    incompatible "broken-addon"
+    tool "dev-tooling-helper"
+  }
 
-        // Must exactly match the game version names shown by Hytale / Modifold.
-        // Can contain one or many supported versions.
-        gameVersions = [
-                "0.5.0-pre.9.1",
-                "0.5.0-pre.9",
-                "0.5.0-pre.8",
-                "2026.05.07-5efa15f6d"
-        ]
-  
-        // Must be a list; automatically JSON-encoded for the API.
-        loaders = ["Vanilla"]
+  modifold {
+    enabled   = true
+    projectId = "your-modifold-project-slug"
 
-        // Dependencies: required / optional / incompatible / embedded
-        // Second argument is an optional Modifold version_id; omit for "any version"
-        required     "mermaids", "oCK3bg"
-        optional     "prettier-than-before"
-        incompatible "broken-mod"
-        embedded     "bundled-helper", "abc123"
-    }
+    // Must exactly match the game version names shown by Hytale / Modifold.
+    // Can contain one or many supported versions.
+    gameVersions = [
+            "0.5.0-pre.9.1",
+            "0.5.0-pre.9",
+            "0.5.0-pre.8",
+            "0.5.0-pre.7"
+    ]
 
-    thunderstore {
-      enabled    = true
-  
-      // Required: the Thunderstore team (namespace) you upload under
-      namespace  = "YourTeam"
-  
-      // Optional: defaults to project.name with spaces -> underscores
-      // packageName = "Your_Mod_Name"
-      
-      // Optional
-      // websiteUrl = "link_to_your_sources"
-  
-      // Optional: defaults to project.description, max 250 chars
-      // description = "A short description of the mod."
-  
-      // Defaults to "hytale" — the Thunderstore community slug for Hytale
-      // community = "hytale"
-  
-      // Tag the package per the Hytale community categories. Browse at
-      // https://thunderstore.io/api/experimental/community/hytale/category/
-      categories = ["plugins", "mods", "release"]
-  
-      // Required by Thunderstore TOS if applicable
-      // hasNsfwContent = false
-  
-      // Dependencies in Thunderstore "Namespace-PackageName-Version" format
-      dependency "Hytale", "HytaleAPI", "8.8.1"
-      dependency "Hytale-HytaleAPI-8.8.1"  // alternative single-string form
-  
-      // --- Content bundling -------------------------------------------------
-      // Each helper places a file/folder into the Thunderstore-required folder
-      // structure inside the package zip:
-      //
-      //   plugin(path)      -> mods/<name>.jar
-      //   earlyPlugin(path) -> earlyplugins/<name>.jar
-      //   assetPack(path)   -> mods/<name>.zip
-      //   world(path)       -> worlds/<dir>
-      //   universe(path)    -> universes/<dir>
-      //   save(path)        -> saves/<dir>
-      //
-      // If you don't call any of these, the plugin's built jar is auto-placed
-      // into mods/ — matching the Hytale Modding Thunderstore plugin guide.
-      //
-      // plugin "build/libs/MyMod-${project.version}.jar"
-      // world  "src/main/resources/worlds/my-cool-world"
-    }
+    // Must be a list; automatically JSON-encoded for the API.
+    loaders = ["Vanilla"]
+
+    // Dependencies: required / optional / incompatible / embedded
+    // Second argument is an optional Modifold version_id; omit for "any version"
+    required     "mermaids", "oCK3bg"
+    optional     "prettier-than-before"
+    incompatible "broken-mod"
+    embedded     "bundled-helper", "abc123"
+  }
+
+  thunderstore {
+    enabled    = true
+
+    // Required: the Thunderstore team (namespace) you upload under
+    namespace  = "YourTeam"
+
+    // Optional: defaults to project.name with spaces -> underscores
+    // packageName = "Your_Mod_Name"
+
+    // Optional
+    // websiteUrl = "link_to_your_sources"
+
+    // Optional: defaults to project.description, max 250 chars
+    // description = "A short description of the mod."
+
+    // Defaults to "hytale" — the Thunderstore community slug for Hytale
+    // community = "hytale"
+
+    // Tag the package per the Hytale community categories. Browse at
+    // https://thunderstore.io/api/experimental/community/hytale/category/
+    categories = ["plugins", "mods", "release"]
+
+    // Required by Thunderstore TOS if applicable
+    // hasNsfwContent = false
+
+    // Dependencies in Thunderstore "Namespace-PackageName-Version" format
+    dependency "Hytale", "HytaleAPI", "8.8.1"
+    dependency "Hytale-HytaleAPI-8.8.1"  // alternative single-string form
+
+    // --- Content bundling -------------------------------------------------
+    // Each helper places a file/folder into the Thunderstore-required folder
+    // structure inside the package zip:
+    //
+    //   plugin(path)      -> mods/<name>.jar
+    //   earlyPlugin(path) -> earlyplugins/<name>.jar
+    //   assetPack(path)   -> mods/<name>.zip
+    //   world(path)       -> worlds/<dir>
+    //   universe(path)    -> universes/<dir>
+    //   save(path)        -> saves/<dir>
+    //
+    // If you don't call any of these, the plugin's built jar is auto-placed
+    // into mods/ — matching the Hytale Modding Thunderstore plugin guide.
+    //
+    // plugin "build/libs/MyMod-${project.version}.jar"
+    // world  "src/main/resources/worlds/my-cool-world"
+  }
+
+  github {
+    enabled = true
+
+    // Optional: "owner/repo". Auto-detected from the "origin" git remote if omitted.
+    // repository = "AzureDoom/Ovomorphosis"
+
+    // Optional credential key overrides
+    // apiKeyProp = "githubToken"
+    // apiKeyEnv  = "GITHUB_TOKEN"
+
+    // Tag applied to the release commit, e.g. "v1.0.0". The tag is created
+    // automatically by GitHub as part of creating the release — no separate
+    // git tag/push step is needed.
+    // tagPrefix = "v"
+
+    // Optional: commit or branch the tag points at. Defaults to the current HEAD.
+    // targetCommitish = "main"
+
+    // Optional: release title. Defaults to "<projectName> <projectVersion>".
+    // releaseName = ""
+
+    // draft      = false
+    // prerelease = false
+
+    // When true (default), releaseType values other than "release" (e.g. "beta",
+    // "alpha") automatically mark the GitHub release as a prerelease.
+    // autoPrerelease = true
+
+    // Let GitHub append its auto-generated notes after the changelog body.
+    // generateReleaseNotes = false
+
+    // Mirrors GitHub's make_latest release field: "true" | "false" | "legacy"
+    // makeLatest = "true"
+
+    // Optional: opens a linked discussion for the release under this category.
+    // discussionCategoryName = ""
+
+    // Attach the built jar, sources jar, and javadoc jar. Sources/javadoc are
+    // skipped automatically (with a warning) if those tasks aren't present.
+    // includeJar        = true
+    // includeSourcesJar = true
+    // includeJavadocJar = true
+
+    // Only relevant if your sourcesJar/javadocJar tasks use non-standard names
+    // sourcesJarTaskName = "sourcesJar"
+    // javadocJarTaskName = "javadocJar"
+
+    // Attach any additional files to the release
+    // asset "build/libs/extra-debug-symbols.zip"
+  }
+
+  maven {
+    enabled = true
+
+    // Required: where release versions get uploaded
+    url = "https://maven.azuredoom.com/mods"
+
+    // Optional: used instead of `url` when the resolved version ends with "-SNAPSHOT"
+    // snapshotUrl = "https://maven.azuredoom.com/mods-snapshots"
+
+    // Optional: allow plain http:// repository URLs (disabled by default for safety)
+    // allowInsecureProtocol = false
+
+    // Optional credential key overrides
+    // usernameProp = "mavenUsername"
+    // usernameEnv  = "MAVEN_USERNAME"
+    // passwordProp = "mavenPassword"
+    // passwordEnv  = "MAVEN_PASSWORD"
+
+    // Optional: defaults to project.group / project.name / hytalePublisher.version
+    // groupId    = "com.azuredoom"
+    // artifactId = "levelingcore"
+    // version    = project.version
+
+    // Optional: names for the Gradle publication and repository. Only relevant
+    // if you need to reference them elsewhere in your build.
+    // publicationName = "maven"
+    // repositoryName  = "custom"
+
+    // Attach the built jar, sources jar, and javadoc jar. Sources/javadoc are
+    // skipped automatically (with a warning) if those tasks aren't present.
+    // includeJar        = true
+    // includeSourcesJar = true
+    // includeJavadocJar = true
+
+    // Only relevant if your jar/sourcesJar/javadocJar tasks use non-standard names
+    // jarTaskName        = "jar"
+    // sourcesJarTaskName = "sourcesJar"
+    // javadocJarTaskName = "javadocJar"
+
+    // Attach any additional files to the publication
+    // artifact "build/libs/extra-debug-symbols.zip"
+
+    // Optional POM metadata
+    // pomName        = "LevelingCore"
+    // pomDescription = "Rendering and animation library for Hytale mods"
+    // pomUrl         = "https://github.com/AzureDoom/LevelingCore"
+
+    // Escape hatch for anything not covered above — delegates to Gradle's
+    // MavenPom directly (licenses, developers, SCM info, etc.)
+    // pom { pom ->
+    //   pom.licenses {
+    //     license {
+    //       name = "MIT License"
+    //       url  = "https://opensource.org/licenses/MIT"
+    //     }
+    //   }
+    // }
+  }
 }
 ```
 
