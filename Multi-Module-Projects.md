@@ -73,9 +73,3 @@ Or publish to a single platform:
 ```
 
 Each publish task uses the JAR built by the subproject where the plugin is applied.
-
----
-
----
-
-[Back to Home](Home)
