@@ -16,15 +16,23 @@ jobs:
   publish:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write  # required for the github {} publish target to create releases/tags
+
     env:
       MODTALE_KEY: ${{ secrets.MODTALE_KEY }}
       CURSE_KEY: ${{ secrets.CURSE_KEY }}
       MODIFOLD_KEY: ${{ secrets.MODIFOLD_KEY }}
       TCLI_AUTH_TOKEN: ${{ secrets.TCLI_AUTH_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+      MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0  # ensures the full history/tags are available for the github {} target
 
       - name: Set up Java
         uses: actions/setup-java@v5
