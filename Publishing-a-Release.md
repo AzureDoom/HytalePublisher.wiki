@@ -90,9 +90,3 @@ Publish to every enabled platform:
 Use `--info` or `--stacktrace` if you need detailed error output during publishing.
 
 All publishing tasks automatically depend on `build`, so your mod artifact is built before upload.
-
----
-
----
-
-[Back to Home](Home)
