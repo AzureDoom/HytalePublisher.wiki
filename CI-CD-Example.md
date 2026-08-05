@@ -51,9 +51,3 @@ jobs:
 ```
 
 Only platforms with `enabled = true` will publish. Store API keys as repository or organization secrets.
-
----
-
----
-
-[Back to Home](Home)
