@@ -58,7 +58,7 @@
 - Additional files can be attached with `asset("path/to/file")`, resolved relative to the project directory unless given as an absolute path.
 - `releaseType` values other than `"release"` (e.g. `"beta"`, `"alpha"`) automatically mark the GitHub release as a prerelease. Disable this with `autoPrerelease = false`, or force it with `prerelease = true`.
 - Upload failures (4xx/5xx responses) fail the build immediately with the HTTP status code and full error body from GitHub.
-- **Workflow trigger caution:** if your CI workflow triggers on `release: types: [published]` (as in the [CI/CD Example](#cicd-example) above) and you also enable `github.enabled = true`, publishing will try to create *another* release for a tag that already exists, which fails. Either trigger the workflow on `push: tags` / `workflow_dispatch` instead, or keep `github.enabled = false` in workflows meant to run in response to a release you already created manually.
+- **Workflow trigger caution:** if your CI workflow triggers on `release: types: [published]` and you also enable `github.enabled = true`, publishing will try to create *another* release for a tag that already exists, which fails. Either trigger the workflow on `push: tags` / `workflow_dispatch` instead, or keep `github.enabled = false` in workflows meant to run in response to a release you already created manually.
 
 ### Maven
 
